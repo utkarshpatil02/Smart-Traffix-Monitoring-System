@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Runtime data
+traffix.db
+uploads/
+processed/
+yolov8n.pt
+.env
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Local exports and tool state
+/.github/modernize/
+/.streamlit/secrets.toml
+/Traffix*.html
+/Traffix-Final-Year-Demo*.srt
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+!/i235-traffic-demo.mp4
+!/Traffix-Perth-Junction-Presentation.mp4
+!/Traffix-Demo-Clips/*.mp4

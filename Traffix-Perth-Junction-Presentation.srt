@@ -1,0 +1,244 @@
+1
+00:00:00,280 --> 00:00:04,221
+This is Traffix, a traffic safety monitoring system.
+
+2
+00:00:04,421 --> 00:00:11,837
+In this presentation, I will show how to register a junction, analyze a video, and review the results.
+
+3
+00:00:12,037 --> 00:00:16,546
+The demonstration uses the supplied twenty-five-second Perth junction clip.
+
+4
+00:00:17,405 --> 00:00:22,769
+Here is the original Perth footage, looking across the Tonkin and Leach Highway junction.
+
+5
+00:00:22,969 --> 00:00:28,487
+The camera is fixed, so vehicle motion is easier to separate from camera motion.
+
+6
+00:00:28,687 --> 00:00:34,524
+Traffix also needs a junction label so that every upload and its results can be grouped by site.
+
+7
+00:00:35,405 --> 00:00:40,534
+The overview shows recorded junctions, videos, violations, and near misses.
+
+8
+00:00:40,734 --> 00:00:45,633
+The junction cards summarize events and show the latest risk level when one exists.
+
+9
+00:00:45,833 --> 00:00:52,897
+Some records in this project are seeded examples, so a dashboard total is not a verified real-world
+count.
+
+10
+00:00:53,738 --> 00:00:57,845
+Open Upload and Analyze, then use the Junction dropdown.
+
+11
+00:00:58,045 --> 00:01:00,829
+Pick the matching site when it already exists.
+
+12
+00:01:01,029 --> 00:01:05,769
+For new footage from a different site, choose Other, add a new junction.
+
+13
+00:01:06,613 --> 00:01:13,225
+Enter a junction name and, optionally, its location. Then click Save Junction.
+
+14
+00:01:13,425 --> 00:01:16,226
+Traffix saves the record and selects it for you.
+
+15
+00:01:16,426 --> 00:01:23,278
+The new site also appears in the dashboard and the analytics filters, even before it has any video
+history.
+
+16
+00:01:24,155 --> 00:01:32,716
+Choose the file with Browse Files. The app accepts MP4, AVI, MOV, and MKV.
+
+17
+00:01:32,916 --> 00:01:35,603
+Click Analyze Video to start processing.
+
+18
+00:01:35,803 --> 00:01:43,269
+Behind the scenes, the FastAPI service saves the clip and runs analysis while the dashboard checks its
+progress.
+
+19
+00:01:44,113 --> 00:01:50,893
+OpenCV reads the clip frame by frame. YOLOv8 finds vehicles and pedestrians.
+
+20
+00:01:51,093 --> 00:01:56,205
+ByteTrack associates detections between frames, giving each track an ID.
+
+21
+00:01:56,405 --> 00:02:03,207
+The analysis rules use those tracks, and the system saves the results and builds an annotated MP4.
+
+22
+00:02:04,072 --> 00:02:09,949
+This is the actual annotated output for the Perth clip. Each box marks a detection.
+
+23
+00:02:10,149 --> 00:02:15,715
+The label shows the object class, a track ID, and the detector confidence.
+
+24
+00:02:15,915 --> 00:02:23,630
+Watch a vehicle as it crosses the frame. ByteTrack tries to retain the same ID while the vehicle remains
+visible.
+
+25
+00:02:23,830 --> 00:02:30,848
+An ID can change after an obstruction, so the track total is not a verified count of individual vehicles.
+
+26
+00:02:31,697 --> 00:02:37,165
+This run analyzed two hundred and fifty frames and produced fifty-one track IDs.
+
+27
+00:02:37,365 --> 00:02:42,263
+The rules also raised thirty-six violation flags and eighteen near-miss flags.
+
+28
+00:02:42,463 --> 00:02:49,223
+Those two figures need review. The camera and traffic rules were not calibrated for this Perth clip.
+
+29
+00:02:50,072 --> 00:02:54,270
+Scroll to Recently Analysed Videos and open the replay dropdown.
+
+30
+00:02:54,470 --> 00:02:58,409
+The list shows the filename and the junction label selected at upload.
+
+31
+00:02:58,609 --> 00:03:09,082
+This saved example is labeled MG Road in the database, but the footage is from Perth. For a new run,
+create a Perth junction to label it correctly.
+
+32
+00:03:09,282 --> 00:03:13,478
+Seeded records without a saved video do not appear in the replay picker.
+
+33
+00:03:14,322 --> 00:03:19,297
+Live Analysis demonstrates the interface using simulated frames and events.
+
+34
+00:03:19,497 --> 00:03:26,551
+Choose a junction, then press Play or Resume. The playback settings change speed and frame skip.
+
+35
+00:03:26,751 --> 00:03:33,305
+The synthetic boxes, time-to-collision overlays, and detection log help explain the workflow.
+
+36
+00:03:33,505 --> 00:03:37,947
+Use Upload and Analyze when you want results derived from your own footage.
+
+37
+00:03:38,822 --> 00:03:46,284
+The Violations page groups rule flags by type and severity. Filter by junction to focus on one site.
+
+38
+00:03:46,484 --> 00:03:50,975
+The wrong-way rule compares a track's direction with an expected flow direction.
+
+39
+00:03:51,175 --> 00:03:57,932
+A stop-line rule needs a configured line. The upload pipeline currently leaves that line unset.
+
+40
+00:03:58,132 --> 00:04:03,070
+Use the table to inspect events and export them if you need to review the data elsewhere.
+
+41
+00:04:03,947 --> 00:04:12,376
+A near miss is a candidate conflict between moving objects. Traffix estimates it from track positions
+and closing speed.
+
+42
+00:04:12,576 --> 00:04:19,607
+Time to collision, or TTC, is how soon two objects could meet if their current motion continued.
+
+43
+00:04:19,807 --> 00:04:26,533
+Choose a junction, filter by interaction or severity, and adjust the maximum TTC slider.
+
+44
+00:04:26,733 --> 00:04:33,239
+Low TTC is a review signal. Occlusion and camera perspective can affect the estimate.
+
+45
+00:04:34,113 --> 00:04:38,768
+Junction Comparison pulls the same saved records into one view for each site.
+
+46
+00:04:38,968 --> 00:04:46,308
+Use the cards and charts to compare violations, near misses, severity, and recent risk scores.
+
+47
+00:04:46,508 --> 00:04:54,489
+A site with more uploaded footage has more opportunities to produce flags. Compare coverage as
+well as raw totals.
+
+48
+00:04:55,363 --> 00:05:00,017
+The forecast estimates traffic conflict risk over the next fifteen minutes.
+
+49
+00:05:00,217 --> 00:05:10,004
+Pick a junction, then review the inputs: near misses, violations, traffic volume, time to collision, and
+time of day.
+
+50
+00:05:10,204 --> 00:05:18,273
+A new junction without recorded risk history starts with example values. You can edit the inputs to
+explore a scenario.
+
+51
+00:05:19,113 --> 00:05:26,490
+Press Predict Risk to see the XGBoost output, including the risk level, score, and class probabilities.
+
+52
+00:05:26,690 --> 00:05:30,777
+The feature importance chart shows which inputs the model emphasizes.
+
+53
+00:05:30,977 --> 00:05:40,085
+The forecast is a prototype. It still needs testing with calibrated, real traffic data before it can support
+safety decisions.
+
+54
+00:05:40,947 --> 00:05:49,638
+A useful demo sequence is to add the junction, upload the clip, play the annotated output, and then
+inspect the analytics.
+
+55
+00:05:49,838 --> 00:05:53,251
+Map View and Report are menu placeholders in this build.
+
+56
+00:05:53,451 --> 00:06:01,848
+The Perth run demonstrates the full upload and tracking workflow. Its event flags and forecast still
+need field validation.
+
+57
+00:06:02,697 --> 00:06:08,599
+The source footage is Tonkin and Leach Highway, shared by Gnangarra on Wikimedia Commons.
+
+58
+00:06:08,799 --> 00:06:15,359
+The project uses a twenty-five-second silent excerpt and adds tracking annotations for this
+presentation.
